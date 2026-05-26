@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
          http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
 
     <display-name>Electricity Bill System</display-name>
+
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- ========================================================== -->
+    <!--                     Authentication                         -->
+    <!-- ========================================================== -->
 
     <!-- Customer Registration -->
     <servlet>
@@ -50,7 +59,31 @@
         <url-pattern>/logout</url-pattern>
     </servlet-mapping>
 
-    <!-- View Bills -->
+    <!-- ========================================================== -->
+    <!--                       Billing                              -->
+    <!-- ========================================================== -->
+
+    <!-- Admin: Add Bill (units * rate) -->
+    <servlet>
+        <servlet-name>AddBillServlet</servlet-name>
+        <servlet-class>com.ebs.servlet.AddBillServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AddBillServlet</servlet-name>
+        <url-pattern>/addBill</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin: View All Bills -->
+    <servlet>
+        <servlet-name>ViewAllBillsServlet</servlet-name>
+        <servlet-class>com.ebs.servlet.ViewAllBillsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ViewAllBillsServlet</servlet-name>
+        <url-pattern>/viewAllBills</url-pattern>
+    </servlet-mapping>
+
+    <!-- Customer: View Bills -->
     <servlet>
         <servlet-name>ViewBillsServlet</servlet-name>
         <servlet-class>com.ebs.servlet.ViewBillsServlet</servlet-class>
@@ -60,7 +93,7 @@
         <url-pattern>/viewBills</url-pattern>
     </servlet-mapping>
 
-    <!-- Pay Bill -->
+    <!-- Customer: Pay Bill -->
     <servlet>
         <servlet-name>PayBillServlet</servlet-name>
         <servlet-class>com.ebs.servlet.PayBillServlet</servlet-class>
@@ -70,7 +103,7 @@
         <url-pattern>/payBill</url-pattern>
     </servlet-mapping>
 
-    <!-- Bill History -->
+    <!-- Customer: Bill / Payment History -->
     <servlet>
         <servlet-name>BillHistoryServlet</servlet-name>
         <servlet-class>com.ebs.servlet.BillHistoryServlet</servlet-class>
@@ -79,6 +112,10 @@
         <servlet-name>BillHistoryServlet</servlet-name>
         <url-pattern>/billHistory</url-pattern>
     </servlet-mapping>
+
+    <!-- ========================================================== -->
+    <!--                      Complaints                            -->
+    <!-- ========================================================== -->
 
     <!-- Register Complaint -->
     <servlet>
@@ -110,7 +147,11 @@
         <url-pattern>/complaintHistory</url-pattern>
     </servlet-mapping>
 
-    <!-- Customer Update -->
+    <!-- ========================================================== -->
+    <!--                  Customer Account                          -->
+    <!-- ========================================================== -->
+
+    <!-- Customer Profile Update -->
     <servlet>
         <servlet-name>UpdateCustomerServlet</servlet-name>
         <servlet-class>com.ebs.servlet.UpdateCustomerServlet</servlet-class>
@@ -130,24 +171,9 @@
         <url-pattern>/deleteAccount</url-pattern>
     </servlet-mapping>
 
-    <!-- Admin: Add Bill -->
-    <servlet>
-        <servlet-name>AddBillServlet</servlet-name>
-        <servlet-class>com.ebs.servlet.AddBillServlet</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>AddBillServlet</servlet-name>
-        <url-pattern>/addBill</url-pattern>
-    </servlet-mapping>
-    <!-- Admin: View All Bills -->
-    <servlet>
-        <servlet-name>ViewAllBillsServlet</servlet-name>
-        <servlet-class>com.ebs.servlet.ViewAllBillsServlet</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>ViewAllBillsServlet</servlet-name>
-        <url-pattern>/viewAllBills</url-pattern>
-    </servlet-mapping>
+    <!-- ========================================================== -->
+    <!--                       Admin                                -->
+    <!-- ========================================================== -->
 
     <!-- Admin: View All Customers -->
     <servlet>
@@ -158,5 +184,14 @@
         <servlet-name>ViewCustomersServlet</servlet-name>
         <url-pattern>/viewCustomers</url-pattern>
     </servlet-mapping>
+
+    <!-- ========================================================== -->
+    <!--                     Error Pages                            -->
+    <!-- ========================================================== -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.jsp</location>
+    </error-page>
 
 </web-app>
